@@ -15,16 +15,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>
+(d => {
+  if (location.hash.length < 3 && !matchMedia('(prefers-reduced-motion:reduce)').matches) d.classList.add('intro');
+  // Temporary: ?font=a|b|c previews the typeface candidates. Remove once one is chosen.
+  const f = { a: 'Inter+Tight:wght@400;500;600;700', b: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600', c: 'DM+Mono:wght@400;500' }, k = new URLSearchParams(location.search).get('font');
+  if (f[k]) { d.dataset.font = k; document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + f[k] + '&display=swap">'); }
+})(document.documentElement);
+</script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><span>Studio Woojeong</span><div class="deck" id="deck"></div><span id="count">0</span></div>
 <header class="top">
   <a class="name" href="#/">Studio Woojeong</a>
   <div class="filters" role="group" aria-label="작업 종류">
     <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="ai" aria-pressed="false">AI</button>
     <button data-f="model" aria-pressed="false">Model</button>
     <button data-f="photo" aria-pressed="false">Photo</button>
     <button data-f="video" aria-pressed="false">Video</button>
-    <button data-f="ai" aria-pressed="false">AI</button>
   </div>
   <button class="view" id="view" aria-pressed="false">List</button>
 </header>
@@ -46,7 +55,7 @@
         <p class="lead">Studio Woojeong plans and makes content for brands, from the first idea to the final cut.</p>
         <div class="facts">
           <div><h2>Services</h2><ul><li>Content Planning</li><li>Video Editing</li><li>AI Content Creation</li></ul></div>
-          <div><h2>Based in</h2><p>Korea</p><h2>Contact</h2><p><a href="mailto:cocoship__@naver.com">Email</a></p></div>
+          <div><h2>Based in</h2><p>Korea</p></div>
         </div>
       </section>
       <section class="card" id="contact" hidden>

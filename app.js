@@ -84,7 +84,7 @@
 
   // ---------- list ----------
   function drawList() {
-    list.innerHTML = ''; ['model', 'photo', 'ai', 'video'].forEach(t => {
+    list.innerHTML = ''; ['ai', 'model', 'photo', 'video'].forEach(t => {
       const a = W.filter(w => w.type === t && (filter === 'all' || filter === t)); if (!a.length) return;
       const h = document.createElement('h2'); h.textContent = LABEL[t]; list.append(h);
       a.forEach(w => { const r = document.createElement('a'); r.className = 'row'; r.href = '#/' + w.id;
@@ -141,4 +141,37 @@
   const tick = () => $('#time').textContent = 'Seoul ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 10000);
 
   build(); size(); x = sx0 = S * .5; y = sy0 = 0; draw(); drawList(); show();
+
+  // ---------- loading ----------
+  const root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
+  if (root.classList.contains('intro')) (async () => {
+    const loader = $('#loader'), deck = $('#deck'), N = 12; let skip = false;
+    const stop = () => skip = true; loader.onclick = stop; addEventListener('keydown', stop, { once: true });
+    // One picture per work, in canvas order, so the pile previews what is about to be dealt.
+    const seen = new Set(), pics = []; for (const t of tiles) if (!seen.has(t.w.title) && seen.add(t.w.title)) { pics.push(t.m[0]); if (pics.length === N) break; }
+    const ready = im => im.decode().catch(() => {}), cards = pics.map(n => Object.assign(new Image(), { alt: '', src: src(n, 's') }));
+    const near = [...world.querySelectorAll('img')], all = [...cards, ...near]; let done = 0; all.forEach(i => ready(i).then(() => done++));
+    const t0 = performance.now(), MIN = 1500, MAX = 6000; let shown = 0, dealt = 0;
+    while (!skip && shown < 100) {
+      const e = performance.now() - t0; shown = e > MAX ? 100 : Math.floor(Math.min(e / MIN, done / all.length) * 100);
+      $('#count').textContent = shown;
+      while (dealt < N && shown >= (dealt + 1) / N * 96) {
+        const im = cards[dealt], a = (dealt * 47 % 17) - 8, dx = (dealt * 29 % 23) - 11, dy = (dealt * 37 % 19) - 9; deck.append(im); dealt++;
+        im.style.transform = `translate(${dx}px,${dy}px) rotate(${a}deg)`;
+        im.animate([{ transform: `translate(${dx + a * 5}px,${dy + 70}px) rotate(${a * 2.4}deg) scale(.86)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: im.style.transform }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' });
+      }
+      await wait(16);
+    }
+    if (!skip) await wait(380);
+    root.classList.add('deal');
+    const box = stage.getBoundingClientRect(), mx = innerWidth / 2, my = innerHeight / 2, W0 = innerWidth < 700 ? 150 : 210;
+    const ts = [...world.querySelectorAll('.tile')].map(t => { const b = t.firstChild.getBoundingClientRect(); return { t, b, d: Math.hypot(b.x + b.width / 2 - mx, b.y + b.height / 2 - my) }; }).sort((p, q) => p.d - q.d);
+    if (!skip) ts.forEach(({ t, b }, i) => {
+      const r = (i * 47 % 17) - 8, k = W0 / b.width, o = { duration: 1050, delay: i * 26, easing: 'cubic-bezier(.6,0,.12,1)', fill: 'backwards' };
+      t.style.zIndex = 99 - i; t.firstChild.animate([{ transform: `translate(${mx - b.x - b.width / 2}px,${my - b.y - b.height / 2}px) rotate(${r}deg) scale(${k})` }, { transform: 'none' }], o);
+      t.lastChild.animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], o);
+    });
+    loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: skip ? 1 : 260, fill: 'forwards' });
+    await wait(skip ? 0 : 520); root.classList.remove('intro', 'deal'); loader.remove();
+  })();
 })();
