@@ -6,5 +6,5 @@ Layout reference given by the user: studioloum.com (infinite draggable canvas, b
 - About is personal, not work: no Project section, career or job metrics here (user's request). 
 - `data.js` (`window.WORKS`) and `media/` were generated from `../woojeongkim-archive` (folder arrays in its index.html): `-s.webp` 520px tiles, `-l.webp` 1500px detail, `.mp4` originals, `[name, w, h, isVideo]` per item. New archive content must be regenerated here; it does not sync by itself.
 - Repo `woojeongkim-eng/studiowoojeong` (public), intended address https://studiowoojeong.vercel.app (Vercel deploys on push to `main`).
-- About copy is English and minimal by request: Services (Content Planning / Video Editing / AI Content Creation), Based in Korea, Contact email.
-- Look chosen by the user: DM Mono everywhere, white background, long card-pile loading intro (40 cards, accelerating).
+- About copy is English and minimal by request: Services (Content Planning / Video Editing / AI Content Creation), Based in Korea. No contact in About (it has its own tab).
+- Look chosen by the user: DM Mono everywhere, white background, long card-pile loading intro (30 cards, accelerating).

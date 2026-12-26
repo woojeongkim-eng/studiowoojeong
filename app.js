@@ -145,7 +145,7 @@
   // ---------- loading ----------
   const root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
   if (root.classList.contains('intro')) (async () => {
-    const loader = $('#loader'), deck = $('#deck'), N = 40; let skip = false;
+    const loader = $('#loader'), deck = $('#deck'), N = 30; let skip = false;
     const stop = () => skip = true; loader.onclick = stop; addEventListener('keydown', stop, { once: true });
     // Canvas order, so the pile previews what is about to be dealt; the front tiles land on top.
     const pics = [...new Set(tiles.map(t => t.m[0]))].slice(0, N).reverse();
