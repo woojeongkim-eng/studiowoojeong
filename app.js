@@ -164,7 +164,7 @@
     }
     if (!skip) await wait(380);
     root.classList.add('deal');
-    const box = stage.getBoundingClientRect(), mx = innerWidth / 2, my = innerHeight / 2, W0 = innerWidth < 700 ? 150 : 210;
+    const box = stage.getBoundingClientRect(), mx = innerWidth / 2, my = innerHeight / 2, W0 = innerWidth < 700 ? 128 : 210;
     const ts = [...world.querySelectorAll('.tile')].map(t => { const b = t.firstChild.getBoundingClientRect(); return { t, b, d: Math.hypot(b.x + b.width / 2 - mx, b.y + b.height / 2 - my) }; }).sort((p, q) => p.d - q.d);
     if (!skip) ts.forEach(({ t, b }, i) => {
       const r = (i * 47 % 17) - 8, k = W0 / b.width, o = { duration: 1050, delay: i * 26, easing: 'cubic-bezier(.6,0,.12,1)', fill: 'backwards' };
