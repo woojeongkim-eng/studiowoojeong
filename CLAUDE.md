@@ -1,8 +1,9 @@
-# woojeong-canvas: 김우정 개인 사이트 (Archive / About / Contact)
+# studiowoojeong: 김우정 개인 사이트 (Archive / About / Contact)
 
 Static site, no build: `index.html` (About/Contact copy lives here), `style.css`, `app.js`, `data.js`, `media/`.
 Layout reference given by the user: studioloum.com (infinite draggable canvas, bottom dock that expands). Keep our own type, colour and copy; don't clone theirs.
 
 - About is personal, not work: no Project section, career or job metrics here (user's request). 
 - `data.js` (`window.WORKS`) and `media/` were generated from `../woojeongkim-archive` (folder arrays in its index.html): `-s.webp` 520px tiles, `-l.webp` 1500px detail, `.mp4` originals, `[name, w, h, isVideo]` per item. New archive content must be regenerated here; it does not sync by itself.
-- Not deployed yet (as of 2026-12-26): local git only, no GitHub repo or Vercel project.
+- Repo `woojeongkim-eng/studiowoojeong` (public), intended address https://studiowoojeong.vercel.app (Vercel deploys on push to `main`).
+- About copy is English and minimal by request: Services (Content Planning / Video Editing / AI Content Creation), Based in Korea, Contact email.

@@ -116,13 +116,13 @@
     });
     io?.disconnect(); io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on) { if (!v.src) v.src = v.dataset.src; if (!calm) v.play().catch(() => {}); } else v.pause(); }), { root: work, threshold: .35 });
     work.querySelectorAll('video').forEach(v => io.observe(v));
-    work.scrollTop = 0; document.title = w.title + ' · Kim Woojeong';
+    work.scrollTop = 0; document.title = w.title + ' · Studio Woojeong';
   }
   function show() {
     const w = W.find(o => o.id === location.hash.slice(2)), was = !work.hidden;
     if (w) { if (!was) from = document.activeElement; open(w); }
     work.hidden = !w; list.hidden = !!w || !listing; stage.inert = !!w || listing;
-    if (w) work.focus({ preventScroll: true }); else { io?.disconnect(); if (was) { work.innerHTML = ''; from?.isConnected && from.focus?.({ preventScroll: true }); } document.title = 'Kim Woojeong'; }
+    if (w) work.focus({ preventScroll: true }); else { io?.disconnect(); if (was) { work.innerHTML = ''; from?.isConnected && from.focus?.({ preventScroll: true }); } document.title = 'Studio Woojeong'; }
     panel('archive');
   }
   addEventListener('hashchange', show);
@@ -137,7 +137,7 @@
   document.querySelectorAll('.dock nav button').forEach(b => b.onclick = () => { const k = b.dataset.p; if (k === 'archive') { location.hash.length > 2 ? location.hash = '#/' : panel(k); } else panel(openP === k ? 'archive' : k); });
   addEventListener('pointerdown', e => { if (openP !== 'archive' && !e.target.closest('.dock')) panel('archive'); });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (openP !== 'archive') panel('archive'); else if (!work.hidden) location.hash = '#/'; });
-  $('#copy').onclick = async e => { try { await navigator.clipboard.writeText('cocoship__@naver.com'); e.target.textContent = '복사했어요'; } catch { e.target.textContent = '직접 선택해 주세요'; } setTimeout(() => e.target.textContent = '복사', 1800); };
+  $('#copy').onclick = async e => { try { await navigator.clipboard.writeText('cocoship__@naver.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select to copy'; } setTimeout(() => e.target.textContent = 'Copy', 1800); };
   const tick = () => $('#time').textContent = 'Seoul ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 10000);
 
   build(); size(); x = sx0 = S * .5; y = sy0 = 0; draw(); drawList(); show();

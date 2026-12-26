@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kim Woojeong</title>
-<meta name="description" content="김우정의 작업 아카이브. 드래그해서 둘러보세요.">
+<title>Studio Woojeong</title>
+<meta name="description" content="Content planning, video editing and AI content creation. Based in Korea.">
+<meta property="og:title" content="Studio Woojeong">
+<meta property="og:description" content="Content planning, video editing and AI content creation. Based in Korea.">
+<meta property="og:image" content="https://studiowoojeong.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4v24M4 16h24' stroke='%236d1f2f' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +18,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="name" href="#/">Kim Woojeong</a>
+  <a class="name" href="#/">Studio Woojeong</a>
   <div class="filters" role="group" aria-label="작업 종류">
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="model" aria-pressed="false">Model</button>
@@ -38,14 +42,17 @@
   <div class="sheet" id="sheet" inert>
     <div class="sheet-in">
       <!-- ABOUT: 문구를 바꾸려면 아래 글만 고치면 돼요 -->
-      <section class="card" id="about" hidden>
-        <p class="lead">안녕하세요,<br>작은 디테일을 오래 들여다보는<br>김우정입니다.</p>
-        <p>사소한 차이가 큰 변화를 만든다고 믿어요. 대학에서 독일어를 공부했고, 배낭 하나 메고 낯선 도시를 걸으며 사람들이 사는 모습을 구경하는 걸 좋아합니다. 여기에는 그동안 만들고 모아 온 장면들을 걸어 두었어요.</p>
+      <section class="card" id="about" lang="en" hidden>
+        <p class="lead">Studio Woojeong plans and makes content for brands, from the first idea to the final cut.</p>
+        <div class="facts">
+          <div><h2>Services</h2><ul><li>Content Planning</li><li>Video Editing</li><li>AI Content Creation</li></ul></div>
+          <div><h2>Based in</h2><p>Korea</p><h2>Contact</h2><p><a href="mailto:cocoship__@naver.com">Email</a></p></div>
+        </div>
       </section>
       <section class="card" id="contact" hidden>
-        <p class="lead">편하게 연락 주세요.</p>
+        <p class="lead" lang="en">Say hello.</p>
         <dl>
-          <div><dt>Email</dt><dd><a href="mailto:cocoship__@naver.com">cocoship__@naver.com</a><button id="copy">복사</button></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:cocoship__@naver.com">cocoship__@naver.com</a><button id="copy">Copy</button></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://instagram.com/cocoship__" target="_blank" rel="noopener">@cocoship__</a></dd></div>
         </dl>
       </section>
