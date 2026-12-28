@@ -116,13 +116,13 @@
     });
     io?.disconnect(); io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on) { if (!v.src) v.src = v.dataset.src; if (!calm) v.play().catch(() => {}); } else v.pause(); }), { root: work, threshold: .35 });
     work.querySelectorAll('video').forEach(v => io.observe(v));
-    work.scrollTop = 0; document.title = w.title + ' · Studio Woojeong';
+    work.scrollTop = 0; document.title = w.title + ' · Kim Woojeong';
   }
   function show() {
     const w = W.find(o => o.id === location.hash.slice(2)), was = !work.hidden;
     if (w) { if (!was) from = document.activeElement; open(w); }
     work.hidden = !w; list.hidden = !!w || !listing; stage.inert = !!w || listing;
-    if (w) work.focus({ preventScroll: true }); else { io?.disconnect(); if (was) { work.innerHTML = ''; from?.isConnected && from.focus?.({ preventScroll: true }); } document.title = 'Studio Woojeong'; }
+    if (w) work.focus({ preventScroll: true }); else { io?.disconnect(); if (was) { work.innerHTML = ''; from?.isConnected && from.focus?.({ preventScroll: true }); } document.title = 'Kim Woojeong'; }
     panel('archive');
   }
   addEventListener('hashchange', show);
